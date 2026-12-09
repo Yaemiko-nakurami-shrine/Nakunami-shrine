@@ -283,6 +283,31 @@ input:focus, textarea:focus {
 .users-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .user-card { display: grid; gap: 8px; }
 
+.tracklist {
+    max-width: 760px;
+    margin-top: 40px;
+}
+.tracklist h2 {
+    font-family: Georgia, serif;
+}
+.tracklist ol {
+    padding-left: 24px;
+}
+.tracklist li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+.tracklist a {
+    color: var(--pink-dark);
+    font-weight: 700;
+}
+
 .site-footer {
     display: flex;
     justify-content: space-between;
@@ -389,6 +414,7 @@ input:focus, textarea:focus {
     .hero { min-height: 480px; padding-inline: 16px; }
     .hero h1 { font-size: 3.2rem; }
     .admin-actions { grid-template-columns: 1fr; }
+    .tracklist li { align-items: flex-start; flex-direction: column; }
     .modal-dialog { padding: 28px 20px; }
 }
 
