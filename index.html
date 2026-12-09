@@ -1,822 +1,223 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7a1f5c">
     <link rel="icon" type="image/jpeg" href="icon.jpg">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="social-styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
-    <title>Nakunami Shrine - Santuário de Yae Miko</title>
+    <title>Nakunami Shrine</title>
 </head>
 <body>
-    <nav class="navbar">
-    <a href="index.html">Início</a>
-    <a href="library.html" class="nav-link">Biblioteca</a>
-    <a href="sponsors.html" class="nav-link">the Sponsors from narukami shrine/a>
-    </nav>
-
-
-    <!-- MAINTENANCE SCREEN (Atualização) -->
-    <div id="maintenance-screen" class="maintenance-screen" style="display: none;">
-        <div class="maintenance-content">
-            <div class="maintenance-header">
-                <div class="fox-icon spinning">🦊</div>
-                <h1>⚡ Os Mistérios Estão Sendo Revelados ⚡</h1>
-                <p class="subtitle">O Santuário Nakunami está sendo atualizado...</p>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navegação principal">
+            <a class="brand" href="index.html" aria-label="Página inicial">
+                <span class="brand-mark">御</span>
+                <span>Nakunami Shrine</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+            <div class="nav-links" id="nav-links">
+                <a href="#sakura">Sakura</a>
+                <a href="#yae-miko">Yae Miko</a>
+                <a href="#fortune">Fortuna</a>
+                <a href="library.html">Biblioteca</a>
+                <a href="sponsors.html">Apoiadores</a>
             </div>
-            <div class="maintenance-message">
-                <div class="loading-dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-                <p id="maintenance-status">Reorganizando os poderes da Eletro...</p>
-            </div>
-
-            <div class="maintenance-features">
-                <h3>✨ Novidades em breve:</h3>
-                <div class="features-grid">
-                    <div class="feature">
-                        <span class="feature-icon">📱</span>
-                        <p>Nova Interface</p>
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">⚡</span>
-                        <p>Mais Rápido</p>
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">🎨</span>
-                        <p>Mais Bonito</p>
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">🔐</span>
-                        <p>Mais Seguro</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="maintenance-footer">
-                <p>Que a Luz de Narukami guie este momento... 🌸</p>
-                <p class="update-time" id="update-time"></p>
-            </div>
-
-            <div class="electro-particles">
-                <div class="particle"></div>
-                <div class="particle"></div>
-                <div class="particle"></div>
-                <div class="particle"></div>
-                <div class="particle"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- BAN SCREEN (Banimento) -->
-    <div id="ban-screen" class="ban-screen" style="display: none;">
-        <div class="ban-content">
-            <div class="ban-header">
-                <div class="ban-icon">🚫</div>
-                <h1>VOCÊ FOI BANIDO</h1>
-            </div>
-            <p class="ban-message">Razão: Perturbação da Luz de Narukami</p>
-            <p class="ban-sub">A Guuji Yae Miko ordenou sua expulsão permanente.</p>
-        </div>
-    </div>
-
-    <!-- WELCOME SCREEN -->
-    <div id="welcome-screen" class="welcome-screen" style="display: none;">
-        <div class="welcome-content">
-            <div class="welcome-text">Bem-vindo de volta, <span id="welcome-name"></span>!</div>
-        </div>
-    </div>
-
-    <!-- AUTH MODAL (Login/Sign Up) -->
-    <div id="auth-modal" class="auth-modal">
-        <div class="auth-container">
-            <button class="close-auth" onclick="closeAuthModal()">✕</button>
-            
-            <!-- LOGIN FORM -->
-            <div id="login-form" class="auth-form active">
-                <h2>Welcome to the Shrine 🦊</h2>
-                <p>Sign in to unlock sacred treasures</p>
-                <form onsubmit="handleLogin(event)">
-                    <input type="email" placeholder="Email" required>
-                    <input type="password" placeholder="Password" required>
-                    <button type="submit" class="auth-submit">Enter the Shrine</button>
-                </form>
-                <p class="auth-toggle">Don't have an account? <a onclick="switchToSignUp()">Create one</a></p>
-            </div>
-
-            <!-- SIGN UP FORM -->
-            <div id="signup-form" class="auth-form">
-                <h2>Join the Shrine ⚡</h2>
-                <p>Begin your journey as a believer</p>
-                <form onsubmit="handleSignUp(event)">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Email" required>
-                    <input type="password" placeholder="Password" required>
-                    <input type="password" placeholder="Confirm Password" required>
-                    <button type="submit" class="auth-submit">Start Journey</button>
-                </form>
-                <p class="auth-toggle">Already a believer? <a onclick="switchToLogin()">Sign in</a></p>
-            </div>
-        </div>
-    </div>
-
-    <!-- NAVEGAÇÃO PRINCIPAL -->
-    <nav class="shrine-nav">
-        <div class="nav-content">
-            <ul>
-                <li><a href="#sakura">Sacred Sakura</a></li>
-                <li><a href="#miko">Lady Guuji</a></li>
-                <li><a href="#fortune">Draw Fortune</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="auth-btn" onclick="openAuthModal()">🔐 Login</button>
-        </div>
-    </nav>
-
-    <!-- USER INFO DISPLAY -->
-    <div id="user-info-display"></div>
-
-    <!-- ADMIN PANEL BUTTON & INDICATOR -->
-    <div id="admin-label">🦊 PAINEL YAE ADMIN</div>
-    <div id="admin-panel-container">
-        <button id="admin-toggle-btn" onclick="toggleAdminPanel()">👑 Abrir Painel Admin</button>
-    </div>
-
-    <!-- SEÇÃO 1: CABEÇALHO E INTRODUÇÃO -->
-    <header class="shrine-header">
-        <h1>Nakunami Shrine</h1>
-        <h2>Greetings fellow traveler! 🦊</h2>
-        <p class="subtitle">Welcome to the sacred shrine of Nakurami</p>
+            <button class="auth-btn" type="button" onclick="openAuthModal()">Entrar</button>
+        </nav>
     </header>
 
-    <section class="intro-section">
-        <p>As the head shrine maiden, I am honored to guide you through our traditions and rituals.</p>
-        <p>Here, we worship the divine fox spirit, Nakurami, who is said to bring good fortune and prosperity to those who pay their respects.</p>
-        <p>High atop Mt. Yougou, where the clouds meet the earth, stands the Grand Narukami Shrine. As the most important shrine in Inazuma, it remains a sanctuary of peace and divine protection, overseen by the watchful gaze of the Lady Guuji.</p>
-        <p>Whether you seek blessings, wish to draw a fortune slip, or simply want to bask in the serene beauty of the Sacred Sakura, the Grand Narukami Shrine welcomes you with open arms and a mischievous smile. May your visit be filled with wonder and may the blessings of Nakurami guide your path!</p>
-        <p class="fun-fact">Fun Fact: The shrine's name, "Nakunami," is a playful twist on "Narukami," reflecting the kitsune's love for wordplay and mischief!</p>     
-        <p class="fun-fact">Did you know? The Grand Narukami Shrine is said to be the birthplace of the "Sakura Cleansing," a powerful ritual that purifies the land and strengthens the Electro element. It's also rumored that Yae Miko herself can manipulate the fortunes drawn from the Omikuji, adding an extra layer of mystery to your visit!</p>  
-        <p class="fun-fact">Legend has it that the stone Sky Kitsune and Earth Kitsune statues at the shrine are not just guardians, but also ancient spirits who can communicate with those who show true devotion. Some visitors claim to have heard whispers of guidance or glimpsed visions of the future when they pay their respects to these silent sentinels.</p>   
-        <p class="fun-fact">The Grand Narukami Shrine is not only a place of worship but also a hub of culture and tradition. The shrine maidens perform sacred dances and rituals to honor Nakurami, and the shrine's library holds ancient scrolls and texts that detail the history and lore of Inazuma. It's a place where the past and present intertwine, creating a rich tapestry of stories and legends for visitors to explore.</p>   
-        <p class="fun-fact">Yae Miko, the Guuji of the Grand Narukami Shrine, is not just a spiritual leader but also a shrewd businesswoman. As the Editor-in-Chief of the Yae Publishing House, she oversees the production of various publications that spread the tales and teachings of the shrine. Her dual role adds an intriguing layer to her character, blending spirituality with a keen sense of commerce.</p>  
-        <p class="fun-fact">The Grand Narukami Shrine is a popular destination for both pilgrims and tourists alike. Many come to seek blessings, draw fortune slips, or simply admire the breathtaking views from the top of Mt. Yougou. The shrine's unique blend of spirituality, culture, and natural beauty makes it a must-visit location in Inazuma.</p>
-    
-    </section>
-
-    <!-- SEÇÃO 2: YAE MIKO'S MESSAGE -->
-    <section class="miko-message">
-        <h3>Yae Miko's Message 📜</h3>
-        <div class="miko-box">
-            <p class="miko-text">"Oh? A visitor at this hour? I hope you brought some Fried Tofu..."</p>
-        </div>
-        <p class="miko-quote">"The Grand Narukami Shrine is a place of both reverence and mischief. While we honor the divine, we also embrace the unpredictable nature of fate. So, whether you come seeking blessings or just a bit of fun, remember that the shrine has a way of surprising even the most devout visitors."</p>
-        <p class="miko-quote">"The Sakura Cleansing is a powerful ritual that purifies the land and strengthens the Electro element. It's a sight to behold, especially during the full moon when the shrine maidens perform their sacred dances. If you're lucky, you might even catch a glimpse of Nakurami's spirit dancing among the blossoms."</p>
-        <p class="miko-quote">"The stone Sky Kitsune and Earth Kitsune statues are not just guardians, but also ancient spirits who can communicate with those who show true devotion. Some visitors claim to have heard whispers of guidance or glimpsed visions of the future when they pay their respects to these silent sentinels."</p>
-        <p class="miko-quote">"Are you here to draw a fortune slip, little one? Don't look so nervous. Even if it says 'Great Misfortune,' I might be persuaded to help you change your fate... for a price, of course. After all, what is life without a little bit of chaos and a lot of fun?"</p>
-    </section>
-
-    <!-- SEÇÃO 3: SACRED SAKURA -->
-    <section id="sakura" class="page-section">
-        <h2>The Sacred Sakura ⚡</h2>
-        <p>The climb to the Grand Narukami Shrine is a journey of purification. Thousands of vibrant red Torii gates line the winding stairs of Mount Yougou, each one a silent witness to the prayers of countless souls. As the air grows thin and the scent of Sakura blossoms fills the wind, the noise of the world below fades into the hum of sacred thunder.</p>
-        <p>Since ancient times, the shrine has stood as the ultimate shield against the "Sacred Sakura Cleansing." The roots of the divine tree reach deep into the earth, drawing out the filth and miasma that plague the land. It is here, under the moon's silver glow, that the shrine maidens perform their dances to ensure the eternity of Narukami's grace.</p>
-        <p class="sakura-quote">"The Sacred Sakura is a symbol of renewal and the eternal cycle of life and death. Its petals are said to hold the essence of the divine, and those who touch them are granted a glimpse into the mysteries that lie beyond the veil of reality."</p>
-        <p>Present your Electro Sigils to the Sacred Sakura to deepen your favor with the divine. As the tree grows stronger, so too shall the blessings bestowed upon you during your travels across the islands of Eternity.</p>
-    </section>
-
-    <hr class="divider">
-
-    <!-- SEÇÃO 4: LADY GUUJI YAE MIKO -->
-    <section id="miko" class="page-section">
-        <h2>Lady Guuji Yae Miko 🦊</h2>
-        <div class="miko-profile">
-            <div class="miko-avatar">
-                <img src="https://i.pinimg.com/736x/ce/73/35/ce7335937441da6026784d7358146c18.jpg" alt="Yae Miko" class="miko-img">
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Santuário de Inazuma</p>
+                <h1>Nakunami Shrine</h1>
+                <p>Um refúgio dedicado à tradição, ao mistério e à luz de Narukami.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#fortune">Tirar uma fortuna</a>
+                    <a class="button button-secondary" href="#sakura">Conhecer o santuário</a>
+                </div>
             </div>
-            <div class="miko-info">
-                <h3>The Guuji</h3>
-                <p class="subtitle">Editor-in-Chief of the Yae Publishing House</p>
-                <span class="vision-tag">Electro 🌩️</span>
+        </section>
+
+        <section class="section" id="sakura">
+            <div class="section-heading">
+                <p class="eyebrow">Sublime e eterno</p>
+                <h2>A Sakura Sagrada</h2>
             </div>
-        </div>
-        <p>The shrine is managed by Yae Miko, the "Guuji" of the Grand Narukami Shrine and Editor-in-Chief of the Yae Publishing House. Wise, beautiful, and unpredictable, she ensures that the traditions of the shrine are kept—often with a playful twist that only a kitsune could devise.</p>
-        <p>Keep a respectful silence as you pass the stone Sky Kitsune and Earth Kitsune statues. They are the eyes and ears of the Lady Guuji. Legends say that for those who show true devotion, these stone guardians might whisper secrets of the past or grant a fleeting glimpse into a future yet to be written.</p>
-    </section>
-
-    <hr class="divider">
-
-    <!-- SEÇÃO 5: OMIKUJI - FORTUNE SLIPS -->
-    <section id="fortune" class="page-section">
-        <h2>Grand Narukami Fortune 🧧</h2>
-        <p>Are you curious about what the stars have in store? Draw a Fortune Slip at the shrine booth. Whether you receive "Great Misfortune" or "Great Fortune," remember that destiny is as fleeting as a lightning flash, yet as enduring as the mountain itself.</p>
-        <div class="omikuji-box">
-            <p id="fortune-text">Shake the box to see your destiny...</p>
-            <button class="btn-fortune" onclick="drawFortune()">Draw an Omikuji 🧧</button>
-        </div>
-        <p id="yae-quote" class="yae-quote"></p>
-    </section>
-
-    <hr class="divider">
-
-    <!-- SEÇÃO 6: SHRINE RULES -->
-    <section class="rules-section">
-        <h2>Shrine Decree: Rules for Visitors ⚖️</h2>
-        <table class="shrine-table">
-            <thead>
-                <tr>
-                    <th>Action</th>
-                    <th>Shrine Law</th>
-                    <th>Guuji's Comment 🦊</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Offerings</strong></td>
-                    <td>Only Electro Sigils or Fried Tofu.</td>
-                    <td>"The Sakura has expensive taste, darling."</td>
-                </tr>
-                <tr>
-                    <td><strong>Spirits</strong></td>
-                    <td>Do not disturb the Fox Statues.</td>
-                    <td>"They see everything. Even your bad luck."</td>
-                </tr>
-                <tr>
-                    <td><strong>Fortune Slips</strong></td>
-                    <td>One Omikuji per day only.</td>
-                    <td>"Don't blame the paper for your fate."</td>
-                </tr>
-                <tr>
-                    <td><strong>Photography</strong></td>
-                    <td>Allowed, but keep it elegant.</td>
-                    <td>"Make sure to catch my best angle."</td>
-                </tr>
-                <tr>
-                    <td><strong>Climbing</strong></td>
-                    <td>Use the stairs, not the cliffs.</td>
-                    <td>"Unless you have a Glider and no fear."</td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-
-    <hr class="divider">
-
-    <!-- SEÇÃO 7: CONTACT & WISHES FORM -->
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <div class="header">
-                <h2>Send Your Wishes to the Grand Yae Miko ✨</h2>
-                <p>May the Narukami light guide your path.</p>
+            <div class="prose-grid">
+                <article class="card">
+                    <h3>Um caminho de oração</h3>
+                    <p>Milhares de torii acompanham a subida ao Monte Yougou. O caminho une reverência, natureza e o espírito de Inazuma.</p>
+                </article>
+                <article class="card">
+                    <h3>Purificação</h3>
+                    <p>As raízes da Sakura Sagrada ajudam a afastar impurezas e renovar a terra ao redor do santuário.</p>
+                </article>
+                <article class="card">
+                    <h3>Um lugar de encontro</h3>
+                    <p>Peregrinos chegam em busca de calma, conselho e uma breve conversa com o destino.</p>
+                </article>
             </div>
-            <form action="https://formspree.io/f/mpqjbvan" method="POST">
-                <input type="text" name="name" placeholder="Your Name" required>
-                <input type="email" name="email" placeholder="Your Email" required>
-                <textarea name="message" placeholder="Your Wish or Offering" required></textarea>
-                <button type="submit" class="btn-submit">Submit Offering ✨</button>
+        </section>
+
+        <section class="section split-section" id="yae-miko">
+            <img class="portrait" src="https://i.pinimg.com/1200x/55/f7/3b/55f73b1365479aba1d487fdaf082c7ff.jpg" alt="Retrato artístico da Yae Miko">
+            <div class="section-copy">
+                <p class="eyebrow">Guuji do Santuário</p>
+                <h2>Yae Miko</h2>
+                <p>Sábia, independente e conhecida por seu humor imprevisível, Yae Miko é a responsável pelo Grand Narukami Shrine e editora-chefe da Yae Publishing House.</p>
+                <blockquote>“A eternidade seria insuportavelmente entediante sem um pouco de diversão.”</blockquote>
+            </div>
+        </section>
+
+        <section class="section fortune-section" id="fortune">
+            <div class="fortune-card">
+                <p class="eyebrow">Omikuji</p>
+                <h2>Sua fortuna aguarda</h2>
+                <p id="fortune-text" aria-live="polite">Sacuda a caixa e descubra o que os ventos revelam.</p>
+                <button class="button button-primary" type="button" onclick="drawFortune()">Tirar uma fortuna</button>
+            </div>
+        </section>
+
+        <section class="section rules-section">
+            <div class="section-heading">
+                <p class="eyebrow">Decreto do santuário</p>
+                <h2>Regras para visitantes</h2>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Atividade</th><th>Orientação</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Oferendas</td><td>Deixe apenas sigilos ou presentes apropriados.</td></tr>
+                        <tr><td>Estátuas Kitsune</td><td>Observe com respeito e não toque nas esculturas.</td></tr>
+                        <tr><td>Fortuna</td><td>Uma leitura por dia é uma prática tradicional.</td></tr>
+                        <tr><td>Fotografia</td><td>Permitida sem atrapalhar visitantes ou cerimônias.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section" id="musica">
+            <div class="section-heading">
+                <p class="eyebrow">Som e cultura</p>
+                <h2>Álbum em destaque</h2>
+            </div>
+            <article class="card">
+                <h3>Krisiun — Ageless Venomous</h3>
+                <p>Álbum de death metal lançado em 2001 pela banda brasileira Krisiun.</p>
+            </article>
+        </section>
+
+        <section class="section contact-section" id="contato">
+            <div class="section-heading">
+                <p class="eyebrow">Envie uma mensagem</p>
+                <h2>Deixe sua oferenda</h2>
+            </div>
+            <form class="contact-form" action="https://formspree.io/f/mpqjbvan" method="POST">
+                <label>Nome<input type="text" name="name" autocomplete="name" required></label>
+                <label>Email<input type="email" name="email" autocomplete="email" required></label>
+                <label>Mensagem<textarea name="message" rows="5" required></textarea></label>
+                <button class="button button-primary" type="submit">Enviar</button>
             </form>
+        </section>
+
+        <section class="section community-section" id="comunidade">
+            <div class="section-heading">
+                <p class="eyebrow">Comunidade</p>
+                <h2>Compartilhe com o santuário</h2>
+            </div>
+            <div id="community-gate" class="community-gate">
+                <p>Entre na sua conta para publicar, comentar e seguir outros visitantes.</p>
+                <button class="button button-primary" type="button" onclick="openAuthModal()">Entrar no santuário</button>
+            </div>
+            <div id="community-content" hidden>
+                <div class="community-tabs" role="tablist">
+                    <button type="button" class="tab-button active" data-tab="feed">Feed</button>
+                    <button type="button" class="tab-button" data-tab="profile">Perfil</button>
+                    <button type="button" class="tab-button" data-tab="explore">Explorar</button>
+                </div>
+                <div class="tab-panel active" id="tab-feed">
+                    <form id="post-form" class="post-form">
+                        <label for="post-content">Nova publicação</label>
+                        <textarea id="post-content" rows="3" maxlength="500" required></textarea>
+                        <button class="button button-primary" type="submit">Publicar</button>
+                    </form>
+                    <div id="posts-feed" class="posts-feed"></div>
+                </div>
+                <div class="tab-panel" id="tab-profile">
+                    <div id="profile-card" class="profile-card"></div>
+                    <div id="profile-posts"></div>
+                </div>
+                <div class="tab-panel" id="tab-explore">
+                    <div id="explore-users" class="users-grid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <strong>Nakunami Shrine</strong>
+            <p>Que a luz de Narukami guie seu caminho.</p>
         </div>
-    </section>
-
-    <hr class="divider">
-
-    <!-- SEÇÃO 8: GUUJI YAE MIKO BIO -->
-    <section class="bio-shrine">
-        <div class="bio-content">
-            <h2 class="bio-title">About Guuji Yae Miko 🦊</h2>
-            <div class="bio-text">
-                <p>"Sou a Grande Sacerdotisa do Santuário Narukami e a editora-chefe da Editora Yae. Mas, entre nós, essas são apenas as facetas mais... formais da minha existência."</p>
-                <p>"Muitos me conhecem como a 'Kitsune Astuta', e não se enganem: eu aprecio cada boato. Passo meus dias observando os mortais de Inazuma do alto do Monte Yougou, bebendo chá e garantindo que o destino siga um curso... interessante."</p>
-                <p>"Se você veio em busca de uma bênção, deixe sua oferenda. Se veio em busca de uma boa história, talvez eu tenha uma ou duas para contar. Afinal, a eternidade seria um tédio insuportável sem um pouco de diversão, não acha?"</p>
-            </div>
-            <div class="bio-signature">Finalizado com a luz de Narukami. ⚡</div>
+        <div class="footer-links">
+            <a href="library.html">Biblioteca</a>
+            <a href="sponsors.html">Apoiadores</a>
+            <a href="mailto:damiensoaresbrito@gmail.com">Contato</a>
         </div>
-    </section>
-
-    <!-- SEÇÃO 9: SOCIAL NETWORK FEED -->
-    <section id="social-feed-section" class="social-feed-section" style="display: none;">
-        <div class="social-container">
-            <!-- Social Navigation Tabs -->
-            <div class="social-nav-tabs">
-                <button class="social-tab-btn active" onclick="switchSocialTab('feed')">📰 Feed</button>
-                <button class="social-tab-btn" onclick="switchSocialTab('profile')">👤 Meu Perfil</button>
-                <button class="social-tab-btn" onclick="switchSocialTab('followers')">👥 Seguidores</button>
-                <button class="social-tab-btn" onclick="switchSocialTab('explore')">🔍 Explorar</button>
-            </div>
-
-            <!-- Feed Tab -->
-            <div id="feed-tab" class="social-tab-content active">
-                <!-- Post Creator -->
-                <div class="post-creator">
-                    <h3>✨ Compartilhar com Nakunami</h3>
-                    <textarea id="post-content-input" class="post-input" placeholder="O que você deseja compartilhar com o santuário?" rows="3"></textarea>
-                    
-                    <div class="post-creator-footer">
-                        <input type="file" id="post-media-input" accept="image/*,video/*" style="display: none;">
-                        <button class="post-action-btn" onclick="document.getElementById('post-media-input').click()">🖼️ Foto/Vídeo</button>
-                        <button class="post-submit-btn" onclick="createPost()">Publicar ⚡</button>
-                    </div>
-                </div>
-
-                <!-- Posts Feed -->
-                <div id="posts-feed" class="posts-feed">
-                    <div class="loading-text">Carregando posts...</div>
-                </div>
-            </div>
-
-            <!-- Profile Tab -->
-            <div id="profile-tab" class="social-tab-content">
-                <div id="user-profile-card" class="user-profile-card">
-                    <div class="profile-header">
-                        <div class="profile-avatar">👤</div>
-                        <div class="profile-info">
-                            <h2 id="profile-name">Nome do Usuário</h2>
-                            <p id="profile-email">Email</p>
-                            <p id="profile-role">Papel</p>
-                        </div>
-                    </div>
-                    <div class="profile-stats">
-                        <div class="stat">
-                            <span id="profile-posts-count">0</span>
-                            <p>Posts</p>
-                        </div>
-                        <div class="stat">
-                            <span id="profile-followers-count">0</span>
-                            <p>Seguidores</p>
-                        </div>
-                        <div class="stat">
-                            <span id="profile-following-count">0</span>
-                            <p>Seguindo</p>
-                        </div>
-                    </div>
-                </div>
-                <div id="user-posts-container" class="user-posts-container">
-                    <h3>Meus Posts</h3>
-                    <div id="user-posts-list" class="posts-list"></div>
-                </div>
-            </div>
-
-            <!-- Followers Tab -->
-            <div id="followers-tab" class="social-tab-content">
-                <h3>👥 Seguidores e Seguindo</h3>
-                <div class="followers-container">
-                    <div class="followers-section">
-                        <h4>Meus Seguidores</h4>
-                        <div id="followers-list" class="users-grid"></div>
-                    </div>
-                    <div class="followers-section">
-                        <h4>Estou Seguindo</h4>
-                        <div id="following-list" class="users-grid"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Explore Tab -->
-            <div id="explore-tab" class="social-tab-content">
-      <h3 id="btn-explorar" style="cursor: pointer; display: inline-block;">
-   🔍 Explorar Usuários
-</h3>
-
-<div id="explore-users" class="users-grid"></div>
-                <div id="explore-users" class="users-grid"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO 9: FOOTER COM REDES SOCIAIS -->
-    <footer class="social-footer">
-        <h3>Follow the Shrine</h3>
-        <div class="social-container">
-            <a href="https://discord.com/invite/yae" target="_blank" class="social-link discord" title="Discord">
-                <i class="fab fa-discord"></i>
-            </a>
-            <a href="https://www.instagram.com/damien_siinamota/" target="_blank" class="social-link instagram" title="Instagram">
-                <i class="fab fa-instagram"></i>
-            </a>
-            <a href="https://www.facebook.com/damien.samael.soares.brito/" target="_blank" class="social-link facebook" title="Facebook">
-                <i class="fab fa-facebook-f"></i>
-            </a>
-            <a href="mailto:damiensoaresbrito@gmail.com" class="social-link email" title="Email">
-                <i class="fas fa-envelope"></i>
-            </a>
-            <a href="https://www.youtube.com" target="_blank" class="social-link youtube" title="YouTube">
-                <i class="fab fa-youtube"></i>
-            </a>
-            <a href="https://twitter.com" target="_blank" class="social-link twitter" title="Twitter">
-                <i class="fab fa-twitter"></i>
-            </a>
-        </div>
-        <p class="shrine-blessing">May the Narukami light guide your path ⚡</p>
     </footer>
 
-    <!-- ADMIN PANEL (Hidden) -->
-    <div id="admin-panel-modal" class="admin-panel-modal">
-        <div class="admin-modal-content">
-            <button class="admin-modal-close" onclick="closeAdminPanel()">✕</button>
-            
-            <h2>🦊 YAE MIKO ADMIN PANEL</h2>
-            
-            <div class="admin-section">
-                <h3>📊 Gerenciamento de Usuários</h3>
-                <div class="admin-grid">
-                    <button class="admin-btn" onclick="adminAction('USERS')">📋 Ver Usuários</button>
-                    <button class="admin-btn" onclick="changeUserRole()">✏️ Alterar Papel</button>
-                    <button class="admin-btn" onclick="deleteUser()">🗑️ Deletar Usuário</button>
-                    <button class="admin-btn" onclick="adminAction('WARN')">⚠️ Avisar Usuário</button>
-                </div>
-                
-                <!-- Lista de Usuários -->
-                <div id="users-list-section" class="users-list-section" style="display: none; margin-top: 20px;">
-                    <h4>👥 Usuários Registrados</h4>
-                    <div id="users-list-container" class="users-list-container">
-                        <div class="loading-text">Carregando usuários...</div>
-                    </div>
-                </div>
+    <div id="auth-modal" class="modal" aria-hidden="true">
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+            <button class="modal-close" type="button" onclick="closeAuthModal()" aria-label="Fechar">×</button>
+            <div id="login-form" class="auth-form active">
+                <p class="eyebrow">Bem-vindo</p>
+                <h2 id="auth-title">Entrar no santuário</h2>
+                <form id="login-form-element">
+                    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+                    <label>Senha<input type="password" name="password" autocomplete="current-password" required></label>
+                    <button class="button button-primary" type="submit">Entrar</button>
+                </form>
+                <p>Não tem conta? <button class="text-button" type="button" onclick="switchToSignUp()">Criar conta</button></p>
             </div>
-
-            <div class="admin-section">
-                <h3>⚡ Ações Moderadoras</h3>
-                <div class="admin-grid">
-                    <button class="admin-btn" onclick="adminAction('KICK')">👢 Expulsar Usuário</button>
-                    <button class="admin-btn" onclick="adminAction('BAN')">🚫 Banir Usuário</button>
-                </div>
-            </div>
-
-            <div class="admin-section">
-                <h3>⚙️ Configurações do Santuário</h3>
-                <div class="admin-grid">
-                    <button class="admin-btn" onclick="resetAllData()" style="background: linear-gradient(135deg, rgba(139, 0, 0, 0.6), rgba(255, 0, 0, 0.6)); border-color: #FF4444;">🔄 Resetar Dados</button>
-                    <button class="admin-btn" onclick="clearActivityLog()">🗑️ Limpar Log</button>
-                </div>
-            </div>
-
-            <div class="admin-section">
-                <h3>📱 Gerenciamento de Manutenção</h3>
-                <div class="admin-grid">
-                    <button class="admin-btn" id="toggle-maintenance-btn" onclick="toggleMaintenanceMode()">🔧 Ativar Manutenção</button>
-                </div>
-                <p style="font-size: 0.9rem; color: #ffb7c5; margin-top: 10px;">Ativa/desativa a tela de manutenção do site</p>
-            </div>
-
-            <div class="admin-section">
-                <h3>⚡ Atividades em Tempo Real</h3>
-                <div id="activity-log" class="activity-log-container">
-                    <div class="no-activities">Carregando atividades...</div>
-                </div>
-            </div>
-
-            <div class="admin-info">
-                <strong>ℹ️ Informação:</strong><br>
-                Este painel é exclusivo para damiensoaresbrito@gmail.com<br>
-                Atalho: Ctrl+Shift+A
+            <div id="signup-form" class="auth-form">
+                <p class="eyebrow">Nova jornada</p>
+                <h2>Criar conta</h2>
+                <form id="signup-form-element">
+                    <label>Nome<input type="text" name="name" autocomplete="name" required></label>
+                    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+                    <label>Senha<input type="password" name="password" minlength="6" autocomplete="new-password" required></label>
+                    <label>Confirmar senha<input type="password" name="confirmPassword" minlength="6" autocomplete="new-password" required></label>
+                    <button class="button button-primary" type="submit">Criar conta</button>
+                </form>
+                <p>Já possui conta? <button class="text-button" type="button" onclick="switchToLogin()">Entrar</button></p>
             </div>
         </div>
     </div>
 
-    <!-- JAVASCRIPT SCRIPTS -->
+    <div id="welcome-screen" class="welcome-screen" aria-live="polite" hidden>
+        <div>Bem-vindo de volta, <strong id="welcome-name"></strong>.</div>
+    </div>
+
+    <div id="admin-panel" class="modal" aria-hidden="true">
+        <div class="modal-dialog admin-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+            <button class="modal-close" type="button" onclick="closeAdminPanel()" aria-label="Fechar">×</button>
+            <p class="eyebrow">Administração</p>
+            <h2 id="admin-title">Painel Yae</h2>
+            <div class="admin-actions">
+                <button class="button button-secondary" type="button" onclick="displayAllUsers()">Ver usuários</button>
+                <button class="button button-secondary" type="button" onclick="changeUserRole()">Alterar papel</button>
+                <button class="button button-secondary" type="button" onclick="deleteUser()">Excluir usuário</button>
+                <button class="button button-danger" type="button" onclick="resetAllData()">Resetar dados</button>
+            </div>
+            <div id="admin-user-list" class="admin-user-list"></div>
+        </div>
+    </div>
+
+    <button id="admin-toggle" class="admin-toggle" type="button" onclick="openAdminPanel()" hidden>Admin</button>
     <script src="app.js"></script>
-    <script>
-        // ===== LOADER =====
-        window.addEventListener('load', () => {
-            const bar = document.getElementById('loading-bar');
-            const wrapper = document.getElementById('loader-wrapper');
-            
-            let width = 100;
-            bar.style.width = width + '%';
-            
-            setTimeout(() => {
-                wrapper.style.display = 'none';
-                thunderFlash();
-            }, 1500);
-        });
-
-        // ===== THUNDER FLASH EFFECT =====
-        function thunderFlash() {
-            const flash = document.createElement('div');
-            flash.style.cssText = `
-                position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-                background: white; opacity: 0; z-index: 10001; pointer-events: none;
-            `;
-            document.body.appendChild(flash);
-
-            setTimeout(() => flash.style.opacity = '0.5', 100);
-            setTimeout(() => flash.style.opacity = '0', 200);
-            setTimeout(() => flash.style.opacity = '0.8', 300);
-            setTimeout(() => {
-                flash.style.opacity = '0';
-                setTimeout(() => flash.remove(), 500);
-            }, 400);
-        }
-
-        // ===== FORTUNE DRAWING =====
-        const allFortunes = [
-            "✨ Grande Sorte: A luz de Narukami brilha intensamente sobre você!",
-            "🌸 Boa Sorte: Um mensageiro raposa trará boas notícias hoje.",
-            "⚡ Sorte Modesta: Cuidado, até a Guuji Yae tem seus truques...",
-            "🦊 Sorte Especial: Você encontrará um tesouro sob a Sakura Sagrada!",
-            "🎋 Sorte Futura: Grandes mudanças estão por vir em Inazuma.",
-            "✨ Great Fortune: The lightning strikes twice in your favor today!",
-            "🌸 Good Luck: A fox's blessing follows your every step.",
-            "⚡ Modest Luck: Be careful with Electro, but victory is yours.",
-            "🦊 Neutral: The Lady Guuji is watching... don't be boring."
-        ];
-
-        function drawFortune() {
-            const randomIndex = Math.floor(Math.random() * allFortunes.length);
-            const result = allFortunes[randomIndex];
-            document.getElementById('fortune-text').innerText = result;
-            sendSiteAnalytics("Tirou sorte: " + result);
-        }
-
-        // ===== RANDOM YAE QUOTE =====
-        const quotes = [
-            '"Nothing lasts forever."',
-            '"Show me your bravery!"',
-            '"Come on, don\'t be shy."',
-            '"The fox is watching..."',
-            '"Chaos is just misunderstood order."'
-    
-        ];
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
-            document.getElementById('yae-quote').innerText = randomQuote;
-        });
-
-        // ===== ELECTRO SPARKS ON CLICK =====
-        document.addEventListener('click', (e) => {
-            const spark = document.createElement('div');
-            spark.className = 'electro-spark';
-            spark.style.left = e.pageX + 'px';
-            spark.style.top = e.pageY + 'px';
-            document.body.appendChild(spark);
-            setTimeout(() => spark.remove(), 600);
-        });
-
-        // ===== CONTACT FORM SUBMISSION =====
-        // only show the offering alert for the contact form, not the login/signup forms
-        const contactForm = document.querySelector('#contact form');
-        if (contactForm) {
-            contactForm.addEventListener('submit', () => {
-                alert("May the Narukami light guide your path... Your offering was sent! ✨");
-            });
-        }
-
-        // ===== ANALYTICS =====
-        async function sendSiteAnalytics(eventDetail) {
-            try {
-                console.log("Offerings sent to Lady Guuji...", eventDetail);
-            } catch (error) {
-                console.error("The fox messenger failed:", error);
-            }
-        }
-    </script>
-
-</body>
-</html>
-
-<div id="feed"></div>
-<textarea id="post-input" placeholder="What shall we share with the shrine?"></textarea>
-
-<button onclick="publishPost()">Publicar ⚡</button>
-
-<section class="Nakurami books">
-    <h2>📚 Biblioteca do Santuário</h2>
-    <p>Explore os tomos sagrados e pergaminhos antigos que guardam os segredos de Inazuma. Desde as lendas dos Kitsune até os rituais esquecidos, nossa biblioteca é um tesouro de conhecimento para aqueles que buscam entender a verdadeira essência do Santuário Nakunami.</p>
-    <div class="books-grid">
-        <div class="book">
-            <h3>📖 Lendas dos Kitsune</h3>
-            <p>Descubra as histórias fascinantes dos espíritos raposa que protegem o santuário e influenciam o destino de Inazuma.</p>
-        </div>
-        <div class="book">
-            <h3>📜 Rituais Ancestrais</h3>
-            <p>Aprenda sobre os rituais sagrados realizados no santuário para honrar Nakurami e manter o equilíbrio do mundo.</p>
-        </div>
-        <div class="book">
-            <h3>🔮 Profecias de Narukami</h3>
-            <p>Explore as profecias antigas que falam sobre o futuro de Inazuma e o papel do santuário na proteção do mundo.</p>
-        </div>
-</div>
-        <div class="book">
-            <h3>🌸 Sakura Sagrada</h3>
-            <p>Entenda a importância da Sakura Sagrada e como ela influencia a vida e a espiritualidade no santuário.</p>      
-        </div>
-    </div>
-    <p class="fun-fact">Fun Fact: A biblioteca do santuário é protegida por um espírito guardião que só permite a entrada de verdadeiros devotos. Dizem que aqueles que conseguem acessar os tomos sagrados recebem uma bênção especial de Nakurami!</p>
-</section>
-   <p>Para ver as publicações clique em "biblioteca"</p>
-   <section class="conselhos da yae miko">
-    <h2>🦊 Conselhos da Yae Miko</h2>
-    <p>Como a astuta Guuji do Santuário Nakunami, Yae Miko tem uma sabedoria única para compartilhar. Seus conselhos são tão imprevisíveis quanto a própria natureza de Inazuma, mas sempre carregados de um toque de humor e uma pitada de verdade. Aqui estão alguns dos conselhos mais memoráveis da Yae Miko para os visitantes do santuário:</p>
-    <ul>
-        <li><strong>"Não confie em tudo que vê, especialmente se for um gato... ou um kitsune."</strong> - Um lembrete para sempre questionar as aparências e não subestimar o poder da astúcia.</li>
-        <li><strong>"A vida é como um jogo de cartas, às vezes você recebe uma mão ruim, mas isso não significa que você não possa jogar bem."</strong> - Um conselho sobre resiliência e adaptação às circunstâncias.</li>
-        <li><strong>"Se você quer algo, vá atrás. Mas lembre-se, o caminho para a vitória é muitas vezes cheio de armadilhas... e raposas."</strong> - Um incentivo para perseguir seus objetivos com determinação, mas também com cautela.</li>
-        <li><strong>"O segredo para a felicidade? Não leve a vida tão a sério. Ria mais, dance sob a chuva e aproveite as pequenas coisas."</strong> - Um lembrete para encontrar alegria nas simplicidades da vida.</li>
-    </ul>
-    <p class="fun-fact">Fun Fact: Yae Miko é conhecida por suas respostas enigmáticas e brincadeiras espirituosas. Dizem que ela tem um estoque infinito de conselhos prontos para qualquer situação, e que suas palavras podem ser tanto uma bênção quanto um desafio dependendo do humor do dia!</p>
-</section>
-<section class="about epstein files...">
-    <h2>🔍 Sobre os Arquivos de Epstein</h2>
-    <p>Os "Arquivos de Epstein" são um conjunto de documentos e informações que circulam na internet, relacionados a teorias da conspiração envolvendo Jeffrey Epstein, um financista americano que foi acusado de tráfico
-sexual de menores. Esses arquivos supostamente contêm detalhes sobre as atividades ilícitas de Epstein, suas conexões com figuras poderosas e as circunstâncias misteriosas em torno de sua morte. No entanto, é importante abordar esse assunto com cautela, pois muitas das informações disponíveis são baseadas em especulações e teorias não comprovadas. A discussão sobre os "Arquivos de Epstein" é complexa e envolve questões legais, éticas e sociais, e é fundamental buscar fontes confiáveis para obter uma compreensão precisa dos fatos.</p>
-    <p class="fun-fact">Fun Fact: Apesar de toda a controvérsia, os "Arquivos de Epstein" se tornaram um fenômeno cultural, inspirando memes, teorias da conspiração e até mesmo obras de ficção. A figura de Epstein é frequentemente usada como um símbolo de corrupção e impunidade, e os arquivos associados a ele continuam a ser um tópico de interesse e debate público.</p>
-    <p class="lady guji comment">"Ah, os Arquivos de Epstein... um verdadeiro labirinto de segredos e mistérios. Se eu fosse um espírito raposa, certamente adoraria brincar com essas informações, espalhando confusão e risos por onde passasse. Mas lembre-se, nem tudo que reluz é ouro, e nem tudo que é compartilhado é verdade. A melhor maneira de lidar com esses arquivos? Com um sorriso astuto e uma pitada de ceticismo!"</p>
-    <p class="lady guji comment">"Se você está se aventurando pelos Arquivos de Epstein, cuidado para não se perder no labirinto de teorias e especulações. É como tentar seguir um rastro de migalhas deixado por um kitsune travesso - você pode acabar em um lugar totalmente diferente do que esperava!"</p>
-    <p class="lady guji comment">"Os Arquivos de Epstein são como um jogo de esconde-esconde, onde a verdade se esconde atrás de camadas de mentiras e desinformação. Se você quiser encontrar a verdade, precisará ser tão astuto quanto um kitsune e tão paciente quanto um monge em meditação."</p>
-    <p class="lady guji critic">"Os Arquivos de Epstein são perigosos, pois contêm informações que podem manipular a mente das pessoas. É importante manter-se alerta e não cair em armadilhas de desinformação."</p>
-    <p>Para ler os arquivos de Epstein clique neste link a seguir</p>
-    <a href="https://www.theepochtimes.com/jeffrey-epstein-files" target="_blank" class="epstein-link">📂 Acessar os Arquivos de Epstein</a>
-    <p>e também https://www.justice.gov/epstein</p>
-    <a href="https://www.justice.gov/epstein" target="_blank" class="epstein-link">📂 Acessar os Arquivos de Epstein - Departamento de Justiça</a>
-</section>
-<section class="Inazuma government">
-    <h2>🏛️ Governo de Inazuma</h2>
-    <p>O governo de Inazuma é uma estrutura complexa e hierárquica, liderada pelo Shogun Raiden, que exerce controle absoluto sobre a nação. Abaixo do Shogun, existem vários departamentos e oficiais que administram diferentes aspectos da sociedade, desde a segurança até a economia. O governo é conhecido por sua rigidez e autoritarismo, implementando políticas estritas para manter a ordem e o controle sobre os cidadãos. A política de isolamento de Inazuma, conhecida como "Sakoku", é um exemplo claro do desejo do governo de manter o país fechado para influências externas, o que tem gerado tanto admiração quanto críticas por parte dos habitantes e visitantes.</p>
-    <p class="lady guji comment">"Ah, o governo de Inazuma... tão rígido quanto um tronco de árvore, mas tão imprevisível quanto um kitsune em uma noite de tempestade. Eles adoram manter tudo sob controle, mas às vezes me pergunto se eles não estão apenas tentando esconder a verdadeira diversão que acontece por trás das cortinas."</p>
-    <p class="lady guji comment">"O autoritarismo do governo de Inazuma é tão forte que até mesmo os kitsune têm que se curvar diante dele. Mas, como sempre, há uma maneira de contornar as regras... e eu, como a astuta Guuji, conheço todos os truques do livro!"</p>
-    <p class="lady guji critic">"O governo de Inazuma é tão autoritário que sufoca a criatividade e a liberdade dos cidadãos. Eles estão mais preocupados em manter o poder do que em garantir o bem-estar do povo. É uma pena, porque Inazuma tem tanto potencial para ser um lugar vibrante e cheio de vida."</p>
-    <p class="lady guji critic">"A rigidez do governo de Inazuma é como uma jaula dourada - pode parecer bonita por fora, mas por dentro é sufocante. Eles precisam aprender a soltar as rédeas e permitir que a verdadeira essência de Inazuma floresça, em vez de tentar controlar cada aspecto da vida dos cidadãos."</p>
-    <p class="lady guji positive comment">"Apesar de toda a rigidez, o governo de Inazuma tem conseguido manter a ordem e a estabilidade em um mundo tão caótico. Eles podem ser autoritários, mas também são eficazes em proteger seu povo e preservar a cultura única de Inazuma."</p>
-    <p class="lady guji positive comment">"O governo de Inazuma pode ser rígido, mas também é um exemplo de liderança forte e decisiva. Eles sabem o que querem para sua nação e estão dispostos a fazer o que for necessário para alcançar seus objetivos. Às vezes, a ordem é necessária para criar um ambiente onde a verdadeira beleza e cultura possam florescer."</p>
-    <p class="fun-fact">Fun Fact: O governo de Inazuma é conhecido por sua rigidez e autoritarismo, implementando políticas estritas para manter a ordem e o controle sobre os cidadãos.</p>
-    <p class="fun-fact">Fun Fact: A política de isolamento de Inazuma, conhecida como "Sakoku", é um exemplo claro do desejo do governo de manter o país fechado para influências externas, o que tem gerado tanto admiração quanto críticas por parte dos habitantes e visitantes.</p>
-</section>
-
-<section class="Inazuma culture">
-    <h2>🎨 Cultura de Inazuma</h2>
-    <p>A cultura de Inazuma é profundamente influenciada pela história e filosofia do Shogun Raiden, que valoriza a tradição, a ordem e o equilíbrio. A arte e a música de Inazuma refletem esses valores, com uma estética que combina elementos tradicionais japoneses com toques modernos. As cerimônias e festivais são eventos importantes na vida dos cidadãos, celebrando a herança cultural e espiritual da nação. A cultura de Inazuma é um reflexo da complexidade de sua sociedade, onde o passado e o presente coexistem em uma dança delicada de respeito e inovação.</p>
-    <p>A cultura de Inazuma é rica e diversa, influenciada pela história única da nação e pela filosofia do Shogun Raiden. A tradição de manter o equilíbrio entre o passado e o presente é fundamental para a identidade cultural de Inazuma. A arte, a música e as cerimônias são formas importantes de expressão cultural que conectam os cidadãos à sua herança.</p>
-    <p class="lady guji comment">"A cultura de Inazuma é tão vibrante quanto um festival de kitsune! Eles têm uma maneira única de celebrar a vida e a tradição, e eu adoro como eles conseguem equilibrar o antigo e o moderno. É como se cada cerimônia fosse uma dança entre o passado e o presente, com um toque de magia raposa!"</p>
-    <p class="lady guji comment">"A arte e a música de Inazuma são tão encantadoras quanto um conto de fadas contado por um kitsune. Eles têm uma maneira de capturar a essência da nação em cada pincelada e nota musical, criando uma experiência cultural que é ao mesmo tempo profunda e divertida!"</p>
-    <p class="lady guji critic">"A cultura de Inazuma é tão rígida quanto o governo, e às vezes parece que eles estão mais preocupados em preservar a tradição do que em permitir que a cultura evolua. Eles precisam aprender a abraçar a mudança e permitir que novas formas de expressão cultural floresçam, em vez de se agarrar ao passado."</p>  
-    <p class="lady guji critic">"A cultura de Inazuma é tão focada em manter o equilíbrio entre o passado e o presente que às vezes parece que eles estão presos em um ciclo de repetição. Eles precisam encontrar uma maneira de quebrar esse ciclo e permitir que a cultura evolua de maneira mais orgânica, em vez de tentar controlar cada aspecto dela."</p>
-    <p class="lady guji positive comment">"A cultura de Inazuma é um exemplo maravilhoso de como uma nação pode honrar seu passado enquanto abraça o presente. Eles conseguiram criar uma identidade cultural única que é ao mesmo tempo tradicional e moderna, e isso é algo para se admirar!"</p>
-    <p class="lady guji positive comment">"A cultura de Inazuma é tão rica e diversificada que é impossível não se apaixonar por ela. Eles têm uma maneira de celebrar a vida e a tradição que é ao mesmo tempo profunda e divertida, e isso é algo que todos nós podemos aprender a apreciar!"</p>
-    <p class="fun-fact">Fun Fact: A cultura de Inazuma é profundamente influenciada pela história e filosofia do Shogun Raiden, que valoriza a tradição, a ordem e o equilíbrio.</p>
-    <p class="fun-fact">Fun Fact: A arte e a música de Inazuma refletem os valores de tradição e inovação, criando uma estética única que combina elementos tradicionais japoneses com toques modernos.</p>
-</section>
-<section class="Inazuma economy">
-    <h2>💰 Economia de Inazuma</h2>
-    <p>A economia de Inazuma é fortemente controlada pelo governo, com um foco significativo na autossuficiência e no comércio interno. O Shogun Raiden implementou políticas econômicas rigorosas para garantir que a nação possa prosperar sem depender de influências externas. A indústria de Inazuma é diversificada, com setores como agricultura, manufatura e tecnologia desempenhando papéis importantes. No entanto, a rigidez do governo também tem suas desvantagens, limitando a inovação e a competitividade em um mercado global cada vez mais interconectado.</p>
-    <p>A economia de Inazuma é caracterizada por um forte controle governamental e uma ênfase na autossuficiência. O Shogun Raiden implementou políticas econômicas rigorosas para garantir que a nação possa prosperar sem depender de influências externas. A indústria de Inazuma é diversificada, com setores como agricultura, manufatura e tecnologia desempenhando papéis importantes na economia da nação.</p>
-    <p class="lady guji comment">"A economia de Inazuma é tão controlada quanto um kitsune em uma caixa! O governo tem um aperto firme sobre as finanças da nação, mas isso não significa que não haja espaço para um pouco de diversão econômica. Quem sabe, talvez haja oportunidades escondidas para aqueles que sabem onde procurar!"</p>
-    <p class="lady guji comment">"O foco do governo em autossuficiência é tão forte quanto a determinação de um kitsune em proteger seu território. Eles querem garantir que Inazuma possa prosperar por conta própria, mas às vezes me pergunto se eles estão perdendo oportunidades valiosas ao se isolarem do resto do mundo."</p>
-    <p class="lady guji critic">"A rigidez do governo em relação à economia está sufocando a inovação e a competitividade em Inazuma. Eles precisam encontrar um equilíbrio entre controle e liberdade econômica para permitir que a nação prospere em um mercado global cada vez mais interconectado."</p>
-    <p class="lady guji critic">"A ênfase excessiva na autossuficiência pode ser prejudicial para a economia de Inazuma a longo prazo. Eles precisam aprender a colaborar com outras nações
-    e abraçar a globalização para garantir que Inazuma possa competir e prosperar em um mundo cada vez mais interconectado."</p>
-    <p class="lady guji positive comment">"Apesar do controle rigoroso, a economia de Inazuma tem conseguido prosperar graças à diversidade de seus setores e à determinação de seu povo. Eles podem ser rígidos, mas também são resilientes e capazes de se adaptar às mudanças quando necessário."</p>
-    <p class="lady guji positive comment">"A economia de Inazuma é um exemplo de como uma nação pode prosperar mesmo sob controle rigoroso. Eles conseguiram criar uma economia diversificada e autossuficiente, o que é algo para se admirar em um mundo tão imprevisível!"</p>
-    <p class="fun-fact">Fun Fact: A economia de Inazuma é fortemente controlada pelo governo, com um foco significativo na autossuficiência e no comércio interno.</p>
-    <p class="fun-fact">Fun Fact: A indústria de Inazuma é diversificada, com setores como agricultura, manufatura e tecnologia desempenhando papéis importantes na economia da nação.</p>
-</section>
-
-<section class="Inazuma rules">
-    <h2>📜 Regras do Santuário Nakunami</h2>
-    <p>O Santuário Nakunami é um lugar sagrado, e como tal, existem regras e diretrizes que os visitantes devem seguir para garantir uma experiência harmoniosa e respeitosa. Estas regras são projetadas para proteger a integridade do santuário, preservar a paz e garantir que todos possam desfrutar de sua visita de maneira segura e agradável. Aqui estão algumas das principais regras do Santuário Nakunami:</p>
-    <table class="rules-table">
-        <thead>
-            <tr>
-                <th>Atividade</th>
-                <th>Status</th>
-                <th>Comentário da Yae Miko</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Ofertas</strong></td>
-                <td>Recomendado, mas não obrigatório.</td>
-                <td>"Apreciamos qualquer oferenda, desde um simples ramo de sakura até um banquete completo... mas não se esqueça de deixar algo para os kitsune também!"</td>
-            </tr>
-            <tr>
-                <td><strong>Meditação</strong></td>
-                <td>Altamente encorajada.</td>
-                <td>"Encontre um canto tranquilo sob a Sakura Sagrada e deixe a luz de Narukami guiar seus pensamentos."</td>
-            </tr>
-            <tr>
-                <td><strong>Passeios</strong></td>
-                <td>Permitidos, mas mantenha o respeito.</td>
-                <td>"Sinta a brisa, ouça os sussurros das folhas... mas lembre-se, o santuário é um lugar de reverência, não de corridas desenfreadas!"</td>
-            </tr>
-            <tr>
-                <td><strong>Fotografia</strong></td>
-                <td>Permitida, mas sem flash.</td>
-                <td>"Capture a beleza do santuário, mas não ofusque a luz de Narukami com flashes brilhantes!"</td>
-            </tr>
-            <tr>    
-                <td><strong>Alimentação</strong></td>
-                <td>Proibida dentro do santuário.</td>
-                <td>"A comida é para os vivos, mas o santuário é para os espíritos... então, por favor, deixe seus lanches do lado de fora!"</td>
-            </tr>
-            <tr>
-                <td><strong>Animais de Estimação</strong></td>
-                <td>Permitidos, mas devem ser mantidos na coleira.</td>
-                <td>"Os kitsune adoram animais, mas eles também gostam de ordem... então mantenha seus amigos peludos sob controle!"</td>
-            </tr>
-            <tr>
-                <td><strong>Ruídos Altos</strong></td>
-                <td>Proibidos, mantenha a tranquilidade.</td>
-                <td>"O santuário é um lugar de paz e serenidade... então, por favor, deixe os gritos e risadas altas para os festivais!"</td>
-            </tr>  
-        </tbody>
-    </table>
-    <p class="fun-fact">Fun Fact: O Santuário Nakunami é um lugar sagrado, e como tal, existem regras e diretrizes que os visitantes devem seguir para garantir uma experiência harmoniosa e respeitosa. Estas regras são projetadas para proteger a integridade do santuário, preservar a paz e garantir que todos possam desfrutar de sua visita de maneira segura e agradável.</p>
-    <p class="fun-fact">Fun Fact: As regras do Santuário Nakunami são uma mistura de reverência tradicional e um toque de humor kitsune, refletindo a personalidade única da Guuji Yae Miko e a atmosfera encantadora do santuário.</p>
-</section>
-
-<section class="about burzum guji complete comment">
-    <h2>🎵 Sobre a Música de Burzum</h2>
-    <p>Burzum é um projeto musical de black metal criado por Varg Vikernes, um músico norueguês conhecido por sua influência no gênero e por sua controvérsia pessoal. A música de Burzum é caracterizada por suas atmosferas sombrias, riffs pesados e letras que exploram temas como mitologia nórdica, paganismo e esoterismo. O estilo de Burzum é frequentemente descrito como minimalista e atmosférico, com uma ênfase na criação de uma experiência imersiva para o ouvinte. Apesar das controvérsias em torno de Varg Vikernes, a música de Burzum continua a ser influente e apreciada por muitos fãs de black metal ao redor do mundo.</p>
-    <p class="fun-fact">Fun Fact: A música de Burzum é conhecida por suas atmosferas sombrias e riffs pesados, explorando temas como mitologia nórdica, paganismo e esoterismo. O estilo minimalista e atmosférico de Burzum cria uma experiência imersiva para os ouvintes, tornando-o um dos projetos mais influentes no gênero do black metal.</p>
-    <p class="lady guji comment">"Ah, a música de Burzum... tão sombria quanto uma noite sem lua em Inazuma! Se eu fosse um espírito raposa, certamente adoraria me perder nas atmosferas melancólicas e nos riffs pesados de Burzum. É como se cada nota fosse um sussurro dos ventos gelados do norte, trazendo consigo histórias antigas e segredos esquecidos."</p>
-    <p class="lady guji comment">"A música de Burzum é como um feitiço hipnótico que te transporta para um mundo sombrio e misterioso. Se você fechar os olhos enquanto ouve, pode até imaginar os espíritos dos antigos guerreiros nórdicos dançando sob as estrelas... ou talvez seja apenas a minha imaginação raposa agindo!"</p>
-    <p class="lady guji critic">"Embora a música de Burzum seja artisticamente interessante, não podemos ignorar as controvérsias em torno do músico Varg Vikernes. É importante separar a arte do artista e reconhecer que as ações pessoais dele não refletem necessariamente o valor da música em si."</p>
-    <p class="lady guji critic">"A música de Burzum pode ser apreciada por sua atmosfera e estilo, mas também é importante lembrar que o músico por trás do projeto tem um histórico controverso. É um lembrete de que a arte pode ser complexa e multifacetada, e que devemos abordar essas questões com uma mente aberta e crítica."</p>
-    <p class="lady guji positive comment">"Apesar das controvérsias, a música de Burzum é uma parte importante do cenário do black metal e tem influenciado muitos outros artistas no gênero. É possível apreciar a música por sua qualidade artística, mesmo que tenhamos reservas sobre o músico por trás dela."</p>
-    <p class="lady guji positive comment">"A música de Burzum é uma experiência única e imersiva que tem cativado fãs de black metal ao redor do mundo. É um exemplo de como a música pode transcender as controvérsias pessoais e ser apreciada por sua própria métrica e atmosfera."</p>
-</section>
-
-<section class="about varg vikernes">
-    <h2>👤 Sobre Varg Vikernes</h2>
-    <p>Varg Vikernes é um músico norueguês conhecido principalmente por seu projeto de black metal, Burzum. Ele é uma figura controversa devido a seu envolvimento em atividades criminosas, incluindo o assassinato de Øystein Aarseth, guitarrista da banda Mayhem, e sua associação com ideologias extremistas. Vikernes foi condenado por esses crimes e cumpriu uma sentença de prisão. Apesar de sua controvérsia, ele continua a ser uma figura influente no cenário do black metal, com muitos fãs apreciando sua música e sua contribuição para o gênero.</p>
-    <p class="fun-fact">Fun Fact: Varg Vikernes é uma figura controversa no mundo do black metal, conhecido tanto por sua música quanto por suas ações pessoais. Ele foi condenado por assassinato e tem sido associado a ideologias extremistas, o que tem gerado debates sobre a separação entre arte e artista.</p>
-    <p class="lady guji comment">"Ah, Varg Vikernes... um verdadeiro enigma no mundo do black metal! Se eu fosse um espírito raposa, certamente adoraria me divertir com as histórias em torno dele, mas também não posso negar que ele é uma figura complexa e controversa. É como se ele fosse um kitsune que brinca com fogo - fascinante, mas perigoso!"</p>
-    <p class="lady guji comment">"Varg Vikernes é como um personagem de um conto sombrio - cheio de mistérios e contradições. Ele tem uma influência significativa na música de black metal, mas também é envolto em controvérsias que não podem ser ignoradas. É um lembrete de que a arte pode ser complexa e multifacetada, e que devemos abordar essas questões com uma mente aberta e crítica."</p>
-    <p class="lady guji critic">"Embora Varg Vikernes tenha contribuído para o cenário do black metal, não podemos ignorar as ações criminosas pelas quais ele foi condenado. É importante reconhecer que suas ações pessoais têm consequências reais e não devem ser minimizadas ou justificadas."</p>
-    <p class="lady guji critic">"A associação de Varg Vikernes com ideologias extremistas é preocupante e deve ser abordada com seriedade. É importante lembrar que a música pode
-    ser apreciada por sua qualidade artística, mas também é crucial reconhecer o impacto que as ações e crenças do artista podem ter sobre os fãs e a sociedade em geral."</p>
-    <p class="lady guji positive comment">"Apesar das controvérsias, Varg Vikernes é uma figura influente no cenário do black metal e tem uma base de fãs dedicada. É possível apreciar sua música por sua qualidade artística, mesmo que tenhamos reservas sobre suas ações pessoais."</p>
-    <p class="lady guji positive comment">"Varg Vikernes é um exemplo
-    de como a arte pode ser complexa e multifacetada. Ele tem uma influência significativa na música de black metal, e é possível apreciar sua contribuição para o gênero, mesmo que tenhamos críticas legítimas sobre suas ações pessoais."</p>
-</section>
-
-<section class="about mayhem">
-    <h2>⚡ Sobre Mayhem</h2>
-    <p>Mayhem é uma banda norueguesa de black metal formada em 1984. Eles são considerados uma das bandas pioneiras do gênero e têm uma história marcada por controvérsias, incluindo o assassinato de seu guitarrista Øystein Aarseth por Varg Vikernes, um dos membros da banda. Mayhem é conhecida por sua música agressiva e atmosférica, bem como por suas performances ao vivo intensas e muitas vezes chocantes. A banda continua ativa até hoje, lançando álbuns e realizando turnês, apesar de sua história tumultuada.</p>
-    <p class="fun-fact">Fun Fact: Mayhem é uma das bandas mais influentes do black metal, mas também é conhecida por sua história controversa, incluindo
-o assassinato de seu guitarrista Øystein Aarseth por Varg Vikernes, um dos membros da banda. Essa tragédia marcou a história do black metal e contribuiu para a reputação sombria e intensa da banda.</p>
-    <p class="lady guji comment">"Ah, Mayhem... uma banda tão
-intensa quanto um kitsune em uma noite de tempestade! Se eu fosse um espírito raposa, certamente adoraria me perder nas atmosferas agressivas e chocantes de Mayhem. É como se cada nota fosse um relâmpago que ilumina a escuridão, trazendo consigo uma energia selvagem e indomável!"</p>
-    <p class="lady guji comment">"Mayhem é como um furacão de emoções e sons, uma tempestade perfeita de caos e beleza. Eles têm uma maneira única de capturar a essência do black metal, e isso é algo que todos os fãs do gênero podem apreciar, mesmo que seja um pouco assustador!"</p>
-    <p class="lady guji critic">"Embora Mayhem seja uma banda influente, não podemos ignorar as controvérsias em torno de sua história, incluindo o assassinato de seu guitarrista. É importante reconhecer que a música pode ser apreciada por sua qualidade artística, mas também é crucial abordar as questões éticas e morais associadas à banda."</p>
-    <p class="lady guji critic">"A história tumultuada de Mayhem é um lembrete de que a música pode ser complexa e multifacetada. Enquanto podemos apreciar a música por sua qualidade artística, também devemos ser críticos em relação às ações e eventos associados à banda."</p>
-    <p class="lady guji positive comment">"Apesar das controvérsias, Mayhem é uma banda que teve um impacto significativo no cenário do black metal e continua a ser apreciada por muitos fãs ao redor do mundo. É possível apreciar sua música por sua qualidade artística, mesmo que tenhamos reservas sobre sua história."</p>
-    <p class="lady guji positive comment">"Mayhem é um exemplo de como a arte pode ser complexa e multifacetada. Eles têm uma influência significativa no black metal, e é possível apreciar sua contribuição para o gênero, mesmo que tenhamos críticas legítimas sobre sua história."</p>
-</section>
-
-<section class="about oystein aarseth">
-    <h2>🎸 Sobre Øystein Aarseth</h2>
-    <p>Øystein Aarseth, também conhecido como Euronymous, foi um guitarrista norueguês e um dos membros fundadores da banda de black metal Mayhem. Ele é conhecido por sua influência significativa no desenvolvimento do gênero e por sua personalidade controversa. Aarseth era conhecido por seu estilo de guitarra agressivo e atmosférico, bem como por suas ideias extremas sobre a música e a cultura do black metal. Infelizmente, ele foi assassinado por Varg Vikernes, um dos membros da banda, em 1993, o que marcou um ponto sombrio na história do black metal.</p>
-    <p class="fun-fact">Fun Fact: Øystein Aarseth, também conhecido como Euronymous, foi um dos membros fundadores da banda de black metal Mayhem e teve uma influência significativa no desenvolvimento do gênero. Sua personalidade controversa e seu estilo de guitarra agressivo contribuíram para a reputação sombria e intensa da banda.</p>
-    <p class="lady guji comment">"Ah, Øystein Aarseth... um verdadeiro ícone do black metal! Se eu fosse um espírito raposa, certamente adoraria me perder nas atmosferas agressivas e atmosféricas criadas por Euronymous. Ele tinha uma maneira única de capturar a essência do gênero, e isso é algo que todos os fãs de black metal podem apreciar!"</p>
-    <p class="lady guji comment">"Euronymous era como um kitsune rebelde que desafiava as convenções e criava sua própria visão do black metal. Ele tinha uma energia única que se refletia em sua música, e isso é algo que continua a inspirar muitos músicos até hoje!"</p>
-    <p class="lady guji critic">"Embora Øystein Aarseth tenha sido uma figura influente no black metal, não podemos ignorar as controvérsias em torno de sua personalidade e ações. É importante reconhecer que a música pode ser apreciada por sua qualidade artística, mas também é crucial abordar as questões éticas e morais associadas à banda."</p>
-    <p class="lady guji critic">"A história de Øystein Aarseth é um lembrete de que a música pode ser complexa
-e multifacetada. Enquanto podemos apreciar a música por sua qualidade artística, também devemos ser críticos em relação às ações e eventos associados à banda."</p>
-    <p class="lady guji positive comment">"Apesar das controvérsias, Øystein Aarseth é uma figura que teve um impacto significativo no cenário do black metal e continua a ser apreciada por muitos fãs ao redor do mundo. É possível apreciar sua música por sua qualidade artística, mesmo que tenhamos reservas sobre sua história."</p>
-    <p class="lady guji positive comment">"Øystein Aarseth é um exemplo de como a arte pode ser complexa e multifacetada. Ele teve uma influência significativa no black metal, e é possível apreciar sua contribuição para o gênero, mesmo que tenhamos críticas legítimas sobre sua história."</p>
-</section>
-
-<section class="Siinamota powapowa p my condelences">
-    <h2>🙏 Minhas Condolências a Siinamota Powapowa</h2>
-    <p>Siinamota Powapowa, uma talentosa artista e criadora de conteúdo, infelizmente faleceu recentemente, deixando um vazio na comunidade que a apreciava. Sua arte única e sua presença carismática tocaram a vida de muitos, e sua perda é sentida profundamente por aqueles que a conheciam e admiravam seu trabalho. Minhas sinceras condolências vão para a família, amigos e fãs de Siinamota Powapowa durante este momento difícil. Que sua memória continue a inspirar e trazer alegria para aqueles que tiveram o privilégio de conhecer seu talento.</p>
-    <p class="fun-fact">Fun Fact: Siinamota Powapowa era conhecida por sua arte vibrante e criativa, que combinava elementos de fantasia e surrealismo. Sua habilidade de criar mundos imaginativos e personagens cativantes a tornou uma figura querida na comunidade artística, e sua perda é sentida profundamente por muitos.</p>
-    <p class="lady guji comment">"Ah, Siinamota Powapowa... uma verdadeira estrela que brilhou intensamente, mesmo que por um breve momento. Se eu fosse um espírito raposa, certamente adoraria me perder nas cores vibrantes e nas criações imaginativas de Siinamota. Sua arte era como um feitiço encantador que nos transportava para mundos mágicos, e sua perda é uma tristeza profunda para todos nós."</p>
-    <p class="lady guji comment">"Siinamota Powapowa era como um kitsune que espalhava alegria e inspiração por onde passava. Sua arte era uma expressão de sua alma criativa, e sua presença iluminava a vida de muitos. É difícil imaginar o mundo sem sua contribuição artística, mas sua memória certamente continuará a viver em nossos corações."</p>
-    <p class="lady guji critic">"Embora a perda de Siinamota Powapowa seja profundamente triste, é importante lembrar que a arte é uma forma de expressão que pode ser apreciada por sua qualidade artística, independentemente das circunstâncias pessoais do artista. É possível honrar sua memória apreciando seu trabalho e reconhecendo o impacto positivo que ela teve na comunidade artística."</p>
-    <p class="lady guji critic">"A morte de Siinamota Powapowa é um lembrete de que a vida é frágil e preciosa, e que devemos valorizar e apoiar os artistas enquanto eles estão conosco. Embora seja importante honrar sua memória, também devemos ser críticos em relação às questões de saúde mental e bem-estar que podem afetar os artistas, e trabalhar para criar um ambiente mais solidário para todos."</p>
-    <p class="lady guji positive comment">"Apesar da tristeza de perder Siinamota Powapowa, é importante celebrar a vida e a arte que ela compartilhou conosco. Sua contribuição para a comunidade artística é algo para se admirar, e sua memória certamente continuará a inspirar e trazer alegria para aqueles que tiveram o privilégio de conhecer seu talento."</p>
-    <p class="lady guji positive comment">"Siinamota Powapowa era uma artista incrível que tocou a vida de muitos com sua criatividade e paixão. Embora seja difícil dizer adeus, é importante lembrar que sua arte continuará a viver e a inspirar, e que sua memória será sempre um tesouro para aqueles que a apreciavam."</p>
-</section>
-<section class="About generation Z dumb">
-    <h2>🧠 Sobre a Geração Z</h2>
-    <p>A Geração Z, também conhecida como Gen Z, é a coorte de pessoas nascidas aproximadamente entre meados da década de 1990 e o início dos anos 2010. Esta geração é caracterizada por ter crescido em um mundo altamente digitalizado, com acesso à internet e tecnologia desde uma idade jovem. A Geração Z é frequentemente descrita como sendo mais conectada, diversificada e consciente socialmente do que as gerações anteriores. No entanto, também enfrenta desafios únicos, como a pressão das mídias sociais, questões de saúde mental e um mercado de trabalho em constante mudança. É importante abordar as características e desafios da Geração Z com uma mente aberta e evitar estereótipos simplistas.</p>
-    <p class="fun-fact">Fun Fact: A Geração Z é a primeira geração a crescer completamente imersa na tecnologia digital, o que tem influenciado significativamente suas formas de comunicação, aprendizado e interação social. Eles são conhecidos por serem nativos digitais, o que significa que estão familiarizados com a tecnologia desde uma idade muito jovem.</p>
-    <p class="lady guji comment">"Ah, a Geração Z... tão conectada quanto um kitsune em uma rede de raposas! Se eu fosse um espírito raposa, certamente adoraria me perder nas complexidades e nuances da Geração Z. Eles têm uma maneira única de se expressar e se conectar, e isso é algo que todos nós podemos aprender a apreciar!"</p>
-    <p class="lady guji comment">"A Geração Z é como um grupo de kitsune jovens e curiosos, explorando o mundo digital com entusiasmo e criatividade. Eles têm uma maneira única de se comunicar e se expressar, e isso é algo que todos nós podemos admirar, mesmo que às vezes seja um pouco confuso para os mais velhos!"</p>
-    <p class="lady guji critic">"Embora a Geração Z seja conhecida por sua conexão com a tecnologia, também é importante reconhecer os desafios que eles enfrentam, como a pressão das mídias sociais e questões de saúde mental. É crucial abordar essas questões com empatia e apoio, em vez de simplesmente rotular a geração como 'dumb' ou incapaz."</p>
-    <p class="lady guji critic">"A Geração Z é frequentemente estereotipada como sendo 'dumb' ou incapaz, mas isso é uma visão simplista e injusta. Eles têm habilidades e perspectivas únicas que são valiosas em um mundo cada vez mais digitalizado, e é importante reconhecer e valorizar essas contribuições em vez de descartá-los com base em estereótipos."</p>
-    <p class="lady guji positive comment">"A Geração Z é uma geração cheia de potencial e criatividade. Eles têm uma maneira única de se expressar e se conectar, e isso é algo que todos nós podemos aprender a apreciar. Em vez de rotulá-los como 'dumb', devemos reconhecer e valorizar as habilidades e perspectivas únicas que eles trazem para o mundo."</p>
-    <p class="lady guji positive comment">"A Geração Z é uma geração que tem o potencial de fazer grandes coisas. Eles são nativos digitais, o que lhes dá uma vantagem única em um mundo cada vez mais digitalizado. Em vez de subestimá-los
-com base em estereótipos, devemos apoiar e incentivar a Geração Z a usar suas habilidades e perspectivas para criar um futuro melhor para todos."</p>
-</section>
-<section class="The idiotic fights in school">
-    <h2>🤼‍♂️ As Brigas Idiotas na Escola</h2>
-    <p class="fun-fact">Fun Fact: As brigas idiotas na escola são um fenômeno comum que pode ocorrer por uma variedade de razões, incluindo mal-entendidos, pressão social, diferenças de opinião ou simplesmente a busca por atenção. Essas brigas muitas vezes envolvem alunos que se envolvem em confrontos físicos ou verbais, o que pode levar a consequências negativas para todos os envolvidos. É importante abordar essas situações com empatia e buscar soluções que promovam o respeito mútuo e a convivência pacífica entre os alunos.</p>
-    <p>As brigas idiotas na escola são um fenômeno comum que pode ocorrer por uma variedade de razões, incluindo mal-entendidos, pressão social, diferenças de opinião ou simplesmente a busca por atenção. Essas brigas muitas vezes envolvem alunos que se envolvem em confrontos físicos ou verbais, o que pode levar a consequências negativas para todos os envolvidos. É importante abordar essas situações com empatia e buscar soluções que promovam o respeito mútuo e a convivência pacífica entre os alunos.</p>
-    <p>As brigas idiótas na escola são um problema comum que afeta tanto os alunos quanto os professores. Essas brigas frequentemente surgem devido a mal-entendidos, pressão social ou falta de comunicação eficaz. É importante abordar esses conflitos com empatia e buscar soluções que promovam o respeito e a convivência harmoniosa.</p>
-</section>
-<article class="conclusion">
-    <h2>🔚 Conclusão</h2>
-    <p class="fun-fact">Fun Fact: A conclusão de um artigo é uma parte importante que resume os principais pontos discutidos e oferece uma reflexão final sobre o tema. É uma oportunidade para reforçar as ideias apresentadas e deixar uma impressão duradoura no leitor.</p>
-    <p>Ao longo deste artigo, exploramos diversos aspectos de Inazuma, desde seu governo rígido e autoritário até sua cultura vibrante e única. Também discutimos as regras do Santuário Nakunami, a música de Burzum e a história de Varg Vikernes e Mayhem, bem como a perda de Siinamota Powapowa e os desafios enfrentados pela Geração Z. Além disso, abordamos o fenômeno das brigas idiotas na escola e a importância de lidar com esses conflitos com empatia. Em última análise, é crucial reconhecer a complexidade e diversidade do mundo em que vivemos, abordando cada questão com uma mente aberta e crítica.</p>
-    <p>Em resumo, Inazuma é uma nação fascinante e complexa, com uma história rica, um governo rígido e uma cultura vibrante. O Santuário Nakunami é um lugar sagrado que reflete a personalidade única da Guuji Yae Miko, e as regras do santuário são uma mistura de reverência tradicional e humor kitsune. A música de Burzum e a história de Varg Vikernes e Mayhem são exemplos de como a arte pode ser complexa e multifacetada, e a perda de Siinamota Powapowa é uma triste lembrança da fragilidade da vida. A Geração Z é uma geração cheia de potencial, mas também enfrenta desafios únicos, e as brigas idiotas na escola são um fenômeno comum que deve ser abordado com empatia. Em última análise, é importante abordar todas essas questões com uma mente aberta e crítica, reconhecendo a complexidade e a diversidade do mundo em que vivemos.</p>
-    </main>
-<footer>
-    <p>&copy; 08 reiwa Yae Miko's Wisdom. Todos os direitos reservados.</p>
-</footer>
 </body>
 </html>

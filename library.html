@@ -1,24 +1,34 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca - Nakunami Shrine</title>
     <link rel="stylesheet" href="style.css">
-    <title>Nakunami Library</title>
 </head>
 <body>
-
-    <nav class="navbar">
-        <a href="index.html">Início</a>
-        <a href="library.html">Biblioteca</a>
-    </nav>
-
-    <div class="publishing-house-section">
-        <h2 class="section-title">Yae Publishing House - Best Sellers</h2>
-        <div class="book-card">
-            <h3>The Truths of Teyvat</h3>
-            <a href="books/truth_of_teyvat.pdf" download class="btn-download">Download PDF</a>
-        </div>
-    </div>
-
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navegação principal">
+            <a class="brand" href="index.html"><span class="brand-mark">御</span><span>Nakunami Shrine</span></a>
+            <div class="nav-links" style="display:flex">
+                <a href="index.html">Início</a>
+                <a href="library.html">Biblioteca</a>
+                <a href="sponsors.html">Apoiadores</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="section">
+            <div class="section-heading">
+                <p class="eyebrow">Yae Publishing House</p>
+                <h1>Biblioteca do Santuário</h1>
+            </div>
+            <article class="card">
+                <h2>The Truths of Teyvat</h2>
+                <p>Uma coleção temática disponível para consulta e download.</p>
+                <a class="button button-primary" href="books/truth_of_teyvat.pdf" download>Baixar PDF</a>
+            </article>
+        </section>
+    </main>
 </body>
 </html>
